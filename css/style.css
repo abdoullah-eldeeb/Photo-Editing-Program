@@ -1,0 +1,225 @@
+/* ===== Image Filters App - Modern CSS Theme ===== */
+:root {
+    --bg: #0b0f17;
+    --panel: rgba(255, 255, 255, 0.06);
+    --panel-strong: rgba(255, 255, 255, 0.10);
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #86efac;
+    --accent-2: #60a5fa;
+    --text: #e6eaf2;
+    --muted: #9aa4b2;
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --pad: clamp(16px, 3vw, 28px);
+    --gap: clamp(14px, 2.2vw, 22px);
+  }
+  
+  /* Light mode support */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f8fb;
+      --panel: rgba(5, 9, 20, 0.04);
+      --panel-strong: rgba(5, 9, 20, 0.06);
+      --border: rgba(5, 9, 20, 0.10);
+      --text: #0b1220;
+      --muted: #4b5563;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+  }
+  
+  /* Base */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: radial-gradient(1200px 700px at 10% -10%, #142034 0%, transparent 60%),
+                radial-gradient(900px 600px at 110% 10%, #172a3a 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+  }
+  
+  .container {
+    max-width: min(1200px, 94vw);
+    margin: 40px auto;
+    padding: var(--pad);
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: var(--gap);
+    background: linear-gradient(180deg, var(--panel) 0%, transparent 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px) saturate(120%);
+  }
+  
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; gap: calc(var(--gap) + 6px); }
+  }
+  
+  .img { display: grid; gap: var(--gap); }
+  
+  .img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.06) 0% 25%, transparent 0% 50%) 50%/26px 26px,
+                linear-gradient(180deg, var(--panel-strong), transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  
+  #img, #canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  .upload { display: flex; align-items: center; gap: 12px; }
+  .upload input[type="file"] { display: none; }
+  .upload label {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .upload label::before {
+    content: "\f093";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+  }
+  .upload label:hover { transform: translateY(-1px); }
+  .upload label:active { transform: translateY(0); }
+  
+  .filters {
+    padding: clamp(12px, 2vw, 18px);
+    background: linear-gradient(180deg, var(--panel), transparent 120%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  
+  .filters ul {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid; gap: 18px;
+  }
+  
+  .filters li { display: grid; gap: 8px; }
+  .filters label {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  input[type="range"] {
+    --webkit-appearance: none;
+    width: 100%;
+    height: 36px;
+    padding: 0 2px;
+    background: transparent;
+  }
+  
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    border: none;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    border: none;
+  }
+  
+  input[type="range"]::-moz-range-progress {
+    height: 10px;
+    background: var(--accent);
+    border-radius: 999px 0 0 999px;
+  }
+  
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #dde4ee);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    margin-top: -6px;
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #dde4ee);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    cursor: pointer;
+  }
+  
+  input[type="range"]:focus { outline: none; }
+  input[type="range"]:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  
+  .filters li:last-child {
+    display: flex; align-items: center; gap: 12px; margin-top: 4px;
+  }
+  
+  #download, .filters li:last-child span {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    font-weight: 700;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  
+  #download {
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    color: #0b1220;
+  }
+  #download::before {
+    content: "\f019";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+  }
+  
+  .filters li:last-child span {
+    background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+    color: var(--text);
+    cursor: pointer;
+  }
+  
+  #download:hover, .filters li:last-child span:hover { transform: translateY(-1px); }
+  #download:active, .filters li:last-child span:active { transform: translateY(0); }
+  
+  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.03); }
+  input[type="range"]:active::-moz-range-thumb { transform: scale(1.03); }
+  
+  @media (max-width: 480px) {
+    .upload label, #download, .filters li:last-child span { width: 100%; justify-content: center; }
+  }
+  
+  /* Footer signature */
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  

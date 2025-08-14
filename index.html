@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Filter App</title>
+
+  <!-- Font Awesome from CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+3Y0L1L1M+4U5e1oZzHn0R9fV4Z4W2Z3lN3D7jIQbT7rZzO2z0U5+Y5dqEvfZlFZ1bw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Normalize from CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+    integrity="sha512-oHDEc8Xed1Ml7H7uE2x2C1BjJq8m4P+3sKXTv1N1f6Zx8U5vZLZq8/Z7m1lE5VZ3VbGcGh3v8Z/9HkfvY6L0Yg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Image Section -->
+    <div class="img">
+      <div class="img-box">
+        <img id="img" alt="Uploaded preview" />
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="upload">
+        <label for="upload">Upload</label>
+        <input type="file" id="upload" accept="image/*" />
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters">
+      <ul>
+        <li>
+          <label for="saturate">Saturate</label>
+          <input type="range" id="saturate" min="0" max="200" value="100" />
+        </li>
+        <li>
+          <label for="contrast">Contrast</label>
+          <input type="range" id="contrast" min="0" max="200" value="100" />
+        </li>
+        <li>
+          <label for="brightness">Brightness</label>
+          <input type="range" id="brightness" min="0" max="200" value="100" />
+        </li>
+        <li>
+          <label for="sepia">Sepia</label>
+          <input type="range" id="sepia" min="0" max="200" value="0" />
+        </li>
+        <li>
+          <label for="grayscale">Grayscale</label>
+          <input type="range" id="grayscale" step="0.1" min="0" max="1" value="0" />
+        </li>
+        <li>
+          <label for="blur">Blur</label>
+          <input type="range" id="blur" step="0.1" min="0" max="10" value="0" />
+        </li>
+        <li>
+          <label for="hue-rotate">Hue-Rotate</label>
+          <input type="range" id="hue-rotate" min="0" max="350" value="0" />
+        </li>
+        <li>
+          <a download="image" id="download">Download</a>
+          <span id="reset-btn">Reset</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Footer / Signature -->
+  <footer class="footer">
+    برمجة وتطوير: <strong>عبدالله الديب</strong>
+  </footer>
+
+  <!-- Main JS -->
+  <script src="./js/main.js"></script>
+</body>
+</html>
